@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard Results</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h1>File uploaded: {{ filename }}</h1>
+
+    <h2>Preview (first 5 rows)</h2>
+    {{ preview | safe }}
+
+    <h2>Summary statistics</h2>
+    {{ summary | safe }}
+
+    <h2>Revenue by Region</h2>
+    <canvas id="revenueChart" width="400" height="200"></canvas>
+
+    <br><a href="/">Upload another file</a>
+
+    <script>
+        const labels = {{ chart_labels | safe }};
+        const data = {{ chart_values | safe }};
+
+        new Chart(document.getElementById('revenueChart'), {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Total Revenue',
+                    data: data,
+                    backgroundColor: 'rgba(54, 162, 235, 0.6)'
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
